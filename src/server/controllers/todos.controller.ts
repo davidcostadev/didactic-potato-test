@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { logger } from '../logger';
 import { TodosService } from '../services/todos.service';
 
 export const TodosController = {
@@ -46,7 +47,7 @@ export const TodosController = {
       const data = await TodosService.remove(id);
       res.json(data);
     } catch (error) {
-      console.error(error);
+      logger.error({ err: error }, 'remove todo failed');
       return res.status(503).json({ message: 'Internal Server Error' });
     }
   },
