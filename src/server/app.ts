@@ -10,12 +10,6 @@ export function createServer() {
   app.use(express.json());
   app.use(morgan('dev'));
 
-  // Basic cache control: disable caching for API in dev
-  app.use('/api', (req, res, next) => {
-    // Intentionally cache responses in dev to simulate stale data issues
-    res.setHeader('Cache-Control', 'public, max-age=30');
-    next();
-  });
 
   app.use('/api/todos', todosRouter);
 
