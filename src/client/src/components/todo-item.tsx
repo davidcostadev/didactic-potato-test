@@ -27,19 +27,42 @@ export function TodoItem({ todo, onToggle, onRename, onDelete, busy }: Props) {
     setEditing(false);
   }
 
+  const handleToggle = (e: React.ChangeEvent<HTMLInputElement>) => {
+    onToggle(todo.id, e.target.checked);
+  };
+
+  const handleDelete = () => {
+    onDelete(todo.id);
+  };
+
+  const handleEdit = () => {
+    setTitle(todo.title);
+    setEditing(true);
+  };
+
+  const handleRename = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTitle(e.target.value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      commitRename();
+    }
+  };
+
   return (
     <li style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '8px 0' }}>
       <input
         type="checkbox"
         checked={todo.completed}
-        onChange={(e) => onToggle(todo.id, e.target.checked)}
+        onChange={handleToggle}
       />
       {editing ? (
         <input
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={handleRename}
           onBlur={commitRename}
-          onKeyDown={(e) => e.key === 'Enter' && commitRename()}
+          onKeyDown={handleKeyDown}
           disabled={busy}
           autoFocus
           style={{ flex: 1, padding: 4 }}
@@ -56,17 +79,14 @@ export function TodoItem({ todo, onToggle, onRename, onDelete, busy }: Props) {
             {todo.title}
           </span>
           <button
-            onClick={() => {
-              setTitle(todo.title);
-              setEditing(true);
-            }}
+            onClick={handleEdit}
             disabled={busy}
           >
             Edit
           </button>
         </>
       )}
-      <button onClick={() => onDelete(todo.id)}>Remove</button>
+      <button onClick={handleDelete}>Remove</button>
     </li>
   );
 }

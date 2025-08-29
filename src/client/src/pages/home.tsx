@@ -15,7 +15,7 @@ export function Home() {
       }}
     >
       <h1>ToDos</h1>
-      <TodoForm onCreate={todosState.create} creating={todosState.creating} />
+      <TodoForm onCreate={todosState.create} />
       <hr />
       <TodoList
         todos={todosState.todos}
