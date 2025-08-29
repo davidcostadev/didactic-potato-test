@@ -7,20 +7,12 @@
     "types": ["node"],
     "rootDir": "src/server",
     "outDir": "dist/server",
-    "noEmit": false,
+    "noEmit": true,
     "baseUrl": ".",
     "paths": {
       "@server/*": ["src/server/*"]
     }
   },
-  "include": [
-    "src/server/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "src/**/*.tsx",
-    "src/client"
-  ]
+  "include": ["src/server/**/*.ts"],
+  "exclude": ["node_modules", "src/**/*.tsx", "src/client"]
 }
-
-

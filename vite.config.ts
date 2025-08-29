@@ -13,14 +13,12 @@ export default defineConfig({
         target: 'http://localhost:3001',
         changeOrigin: true,
         secure: false,
-        ws: false
-      }
-    }
+        ws: false,
+      },
+    },
   },
   build: {
     outDir: path.resolve(__dirname, 'dist'),
-    emptyOutDir: true
+    emptyOutDir: true,
   },
 });
-
-
