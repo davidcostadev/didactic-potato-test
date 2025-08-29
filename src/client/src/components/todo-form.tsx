@@ -1,18 +1,18 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
 type Props = {
-  onCreate: (title: string) => Promise<void>
-  creating: boolean
-}
+  onCreate: (title: string) => Promise<void>;
+  creating: boolean;
+};
 
 export function TodoForm({ onCreate, creating }: Props) {
-  const [title, setTitle] = useState('')
+  const [title, setTitle] = useState('');
 
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!title.trim() || creating) return
-    await onCreate(title.trim())
-    setTitle('')
+    e.preventDefault();
+    if (!title.trim() || creating) return;
+    await onCreate(title.trim());
+    setTitle('');
   }
 
   return (
@@ -27,7 +27,5 @@ export function TodoForm({ onCreate, creating }: Props) {
         Add
       </button>
     </form>
-  )
+  );
 }
-
-

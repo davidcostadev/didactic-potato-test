@@ -1,11 +1,11 @@
-import axios, { AxiosError } from 'axios'
+import axios, { AxiosError } from 'axios';
 
-const BASE_URL = process.env.JSON_SERVER_URL || 'http://localhost:4000'
+const BASE_URL = process.env.JSON_SERVER_URL || 'http://localhost:4000';
 
 type ProxyOptions = {
-  method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
-  body?: any
-}
+  method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
+  body?: any;
+};
 
 export async function proxy(path: string, options: ProxyOptions) {
   try {
@@ -14,11 +14,11 @@ export async function proxy(path: string, options: ProxyOptions) {
       method: options.method,
       data: options.body,
       headers: { 'Content-Type': 'application/json' },
-    })
+    });
 
-    return res.data
+    return res.data;
   } catch (err) {
-    const e = err as AxiosError
-    throw new Error(e.message || 'Proxy error')
+    const e = err as AxiosError;
+    throw new Error(e.message || 'Proxy error');
   }
 }

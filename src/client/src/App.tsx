@@ -1,5 +1,5 @@
-import { Home } from './pages/home'
-import { Toaster } from 'react-hot-toast'
+import { Home } from './pages/home';
+import { Toaster } from 'react-hot-toast';
 
 export function App() {
   return (
@@ -7,7 +7,5 @@ export function App() {
       <Toaster position="top-right" />
       <Home />
     </>
-  )
+  );
 }
-
-

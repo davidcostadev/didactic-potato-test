@@ -8,9 +8,5 @@
       "@server/*": ["src/server/*"]
     }
   },
-  "include": [
-    "./**/*.ts"
-  ]
+  "include": ["./**/*.ts"]
 }
-
-
